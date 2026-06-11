@@ -1,0 +1,14 @@
+{
+  "name": "tavily-rotator",
+  "label": "Tavily Keys",
+  "description": "Manage Tavily API keys — rotation, blacklist, quota cooldown.",
+  "icon": "Key",
+  "version": "1.0.0",
+  "tab": {
+    "path": "/tavily-rotator",
+    "position": "after:config"
+  },
+  "entry": "dist/index.js",
+  "css": "dist/style.css",
+  "api": "plugin_api.py"
+}

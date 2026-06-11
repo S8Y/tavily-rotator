@@ -1,0 +1,12 @@
+name: tavily-rotator
+version: 1.0.0
+description: "Tavily API key rotation — load balance across keys, auto-blacklist dead/unauthorized keys (401/433), cooldown on monthly quota exceeded (432), and rotate on rate-limit (429). Dashboard tab for key management."
+author: Hermes
+provides_hooks:
+  - pre_tool_call
+  - post_tool_call
+requires_env:
+  - name: TAVILY_API_KEY
+    description: At least one Tavily API key (tvly-...) required for fallback; keys managed via dashboard
+    url: https://app.tavily.com/home
+    optional: true
