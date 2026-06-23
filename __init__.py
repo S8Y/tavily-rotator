@@ -58,7 +58,11 @@ def _get_plugin_api():
 # Hooks
 # ---------------------------------------------------------------------------
 
-def _on_pre_tool_call(tool_name: str, args: dict, task_id: str, **kwargs) -> None:
+# The Hermes hook system calls callbacks via invoke_hook() -> cb(**kwargs).
+# Using **kwargs ensures forward-compatibility as new fields are added.
+# The kwargs use 'args' (not 'params') as the key for tool call arguments.
+
+def _on_pre_tool_call(tool_name: str, args: dict, **kwargs) -> None:
     """Before every tool call, ensure TAVILY_API_KEY is current for web_search."""
     if tool_name != "web_search":
         return
@@ -71,7 +75,7 @@ def _on_pre_tool_call(tool_name: str, args: dict, task_id: str, **kwargs) -> Non
 
 
 def _on_post_tool_call(
-    tool_name: str, args: dict, result: str, task_id: str, duration_ms: int, **kwargs
+    tool_name: str, args: dict, result: str, **kwargs
 ) -> None:
     """After web_search, check result for Tavily errors and rotate/blacklist."""
     if tool_name != "web_search":
